@@ -1,8 +1,6 @@
 // Caelum: Its the engine for handling printing logo with the Info.
 const std = @import("std");
-const stardust = @import("stardust");
-
-const astout = stardust.astout;
+const astout = @import("out.zig");
 
 pub inline fn isComptime(val: anytype) bool {
     return @TypeOf(.{val}).is_comptime;

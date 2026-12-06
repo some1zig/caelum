@@ -8,7 +8,7 @@ Caelum handles ANSI-aware visible width calculation, logo padding, and side-by-s
 
 - `visibleWidth` / `maxLogoWidth`: Calculates terminal column width while ignoring ANSI SGR escape sequences and UTF-8 continuation bytes.
 - `Info`: Fixed-buffer info line builder (`add`, `addFmt`, `addLabeled`, `addLabeledFmt`).
-- `writeLogoWithInfo`: Buffered output of logo + padded info lines via `stardust.astout`.
+- `writeLogoWithInfo`: Buffered output of logo + padded info lines.
 
 ## Usage
 
