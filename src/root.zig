@@ -1,6 +1,6 @@
 // Caelum: Its the engine for handling printing logo with the Info.
 const std = @import("std");
-const astout = @import("out.zig");
+const vxrt = @import("vxrt");
 
 pub inline fn isComptime(val: anytype) bool {
     return @TypeOf(.{val}).is_comptime;
@@ -39,23 +39,23 @@ pub fn maxLogoWidth(logo: anytype) usize {
 }
 
 pub fn writeLogoWithInfo(logo: anytype, info: []const []const u8) void {
-    var out = astout.OutBuf{};
+    var out = vxrt.OutBuf{};
     const max_w = maxLogoWidth(logo);
     var logo_lines = std.mem.splitScalar(u8, logo, '\n');
     var i: usize = 0;
     while (logo_lines.next()) |logo_line| : (i += 1) {
         const info_line: []const u8 = if (i < info.len) info[i] else "";
         const pad = max_w - visibleWidth(logo_line);
-        astout.writeStrBuf(&out, logo_line);
+        vxrt.writeStrBuf(&out, logo_line);
         var p: usize = 0;
         while (p < pad) : (p += 1) {
-            astout.writeStrBuf(&out, " ");
+            vxrt.writeStrBuf(&out, " ");
         }
-        astout.writeStrBuf(&out, "  ");
-        astout.writeStrBuf(&out, info_line);
-        astout.writeStrBuf(&out, "\n");
+        vxrt.writeStrBuf(&out, "  ");
+        vxrt.writeStrBuf(&out, info_line);
+        vxrt.writeStrBuf(&out, "\n");
     }
-    astout.flush(&out);
+    vxrt.flush(&out);
 }
 
 pub const Info = struct {
@@ -81,9 +81,9 @@ pub const Info = struct {
 
     pub fn addLabeledFmt(self: *Info, label: []const u8, sep: []const u8, comptime fmt: []const u8, args: anytype) void {
         const buf = &self.bufs[self.count];
-        var out = astout.OutBuf{};
-        astout.writeStrFmt(&out, "{s}{s} ", .{ label, sep });
-        astout.writeStrFmt(&out, fmt, args);
+        var out = vxrt.OutBuf{};
+        vxrt.writeStrFmt(&out, "{s}{s} ", .{ label, sep });
+        vxrt.writeStrFmt(&out, fmt, args);
         @memcpy(buf[0..out.len], out.data[0..out.len]);
         self.lines[self.count] = buf[0..out.len];
         self.count += 1;

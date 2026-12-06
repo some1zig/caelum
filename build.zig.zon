@@ -1,6 +1,12 @@
 .{
     .name = .caelum,
     .version = "0.0.1",
+    .dependencies = .{
+        .vxrt = .{
+            .url = "git+https://github.com/some1zig/vxrt#b54a8744ef6f7bb40fa70c531ffd80a08aa5b7f9",
+            .hash = "vxrt-0.0.1-UbyVIW0PAACtfODkDBvu3XrleMl6vy8JPqvbkmHTRAxG",
+        },
+    },
     .fingerprint = 0xb78e2789302fd9ae,
     .minimum_zig_version = "0.17.0",
     .paths = .{ "build.zig", "build.zig.zon", "main.zig", "out.zig" },
