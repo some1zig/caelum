@@ -6,6 +6,13 @@ pub inline fn isComptime(val: anytype) bool {
     return @TypeOf(.{val}).is_comptime;
 }
 
+pub const Shape = union(enum) {
+    circle,
+    box,
+    ascii_box,
+    custom: []const u8,
+};
+
 pub fn visibleWidth(line: []const u8) usize {
     var width: usize = 0;
     var i: usize = 0;
@@ -88,8 +95,45 @@ pub const Info = struct {
         self.lines[self.count] = buf[0..out.len];
         self.count += 1;
     }
-
+    pub fn addColors(self: *Info, shape: Shape) void {
+        if (self.count + 2 > self.lines.len) return;
+        self.lines[self.count] = writeColorRow(&self.bufs[self.count], shape, false);
+        self.count += 1;
+        self.lines[self.count] = writeColorRow(&self.bufs[self.count], shape, true);
+        self.count += 1;
+    }
     pub fn slice(self: *Info) []const []const u8 {
         return self.lines[0..self.count];
     }
 };
+
+fn writeColorRow(buf: []u8, shape: Shape, bright: bool) []const u8 {
+    var tmp = vxrt.OutBuf{};
+    const base: u8 = if (bright) 90 else 30;
+    const bg_base: u8 = if (bright) 100 else 40;
+
+    switch (shape) {
+        .ascii_box => {
+            var idx: u8 = 0;
+            while (idx < 8) : (idx += 1) {
+                vxrt.writeStrFmt(&tmp, "\x1b[{d}m   ", .{bg_base + idx});
+            }
+            vxrt.writeStrBuf(&tmp, "\x1b[0m");
+        },
+        else => {
+            const glyph: []const u8 = switch (shape) {
+                .circle => "●",
+                .box => "■",
+                .custom => |g| g,
+                .ascii_box => unreachable,
+            };
+            var idx: u8 = 0;
+            while (idx < 8) : (idx += 1) {
+                vxrt.writeStrFmt(&tmp, "\x1b[{d}m{s} \x1b[0m", .{ base + idx, glyph });
+            }
+        },
+    }
+
+    @memcpy(buf[0..tmp.len], tmp.data[0..tmp.len]);
+    return buf[0..tmp.len];
+}
