@@ -95,13 +95,12 @@ pub const Info = struct {
         self.lines[self.count] = buf[0..out.len];
         self.count += 1;
     }
-    pub fn addColors(self: *Info, shape: Shape) void {
-        if (self.count + 2 > self.lines.len) return;
-        self.lines[self.count] = writeColorRow(&self.bufs[self.count], shape, false);
-        self.count += 1;
-        self.lines[self.count] = writeColorRow(&self.bufs[self.count], shape, true);
+    pub fn addColors(self: *Info, shape: Shape, bright: bool) void {
+        if (self.count + 1 > self.lines.len) return;
+        self.lines[self.count] = writeColorRow(&self.bufs[self.count], shape, bright);
         self.count += 1;
     }
+
     pub fn slice(self: *Info) []const []const u8 {
         return self.lines[0..self.count];
     }
