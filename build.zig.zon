@@ -1,0 +1,7 @@
+.{
+    .name = .caelum,
+    .version = "0.0.1",
+    .fingerprint = 0x1a2b3c4d5e6f7082,
+    .minimum_zig_version = "0.17.0",
+    .paths = .{ "build.zig", "build.zig.zon", "main.zig" },
+}
